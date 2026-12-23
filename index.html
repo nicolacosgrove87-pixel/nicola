@@ -85,4 +85,20 @@
     });
   });
 })();
+</script><script>
+(function () {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var tags = [];
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function (k) {
+      if (params.get(k)) tags.push([k, params.get(k)]);
+    });
+    if (!tags.length) return;
+    document.querySelectorAll('a[href*="mykajabi.com/offers/GjeLhS2K/checkout"]').forEach(function (a) {
+      var url = new URL(a.href);
+      tags.forEach(function (t) { url.searchParams.set(t[0], t[1]); });
+      a.href = url.toString();
+    });
+  } catch (e) {}
+})();
 </script></body></html>
